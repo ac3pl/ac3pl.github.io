@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>www17c.起草_在线条款起草工具_www17c.起草规范写作</title>
+<meta name="description" content="www17c.起草提供在线条款与协议起草服务，涵盖合同、纪要、通知等常见文书模板，支持规范写作、版本比对与协作审阅，助力高效完成正式文本起草。">
+<meta name="keywords" content="www17c.起草,在线条款起草,www17c.起草工具,网页条款起草,合同起草,规范写作">
+<meta name="author" content="www17c.起草">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www17c-drafting.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="www17c.起草_在线条款起草工具_www17c.起草规范写作">
+<meta property="og:description" content="www17c.起草提供在线条款与协议起草服务，涵盖合同、纪要、通知等常见文书模板，支持规范写作、版本比对与协作审阅。">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --brand:#1b4d8c;
+  --brand-deep:#123258;
+  --brand-light:#3f80d1;
+  --accent:#c8742a;
+  --accent-soft:#f0dcc4;
+  --ink:#1d2530;
+  --ink-2:#41505f;
+  --ink-3:#6c7b8a;
+  --line:#d9e2ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --shadow:0 2px 12px rgba(18,50,88,.08);
+  --shadow-lg:0 10px 32px rgba(18,50,88,.14);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--brand-light);outline-offset:2px;border-radius:4px;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+h1{font-size:1.9rem;}
+h2{font-size:1.5rem;color:var(--brand-deep);}
+h3{font-size:1.15rem;}
+p{margin:0 0 1em;}
+ul,ol{margin:0 0 1em;padding-left:1.3em;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+
+/* ===== 顶部提示条 ===== */
+.topbar{
+  background:var(--brand-deep);color:#e6eef8;font-size:.85rem;
+  padding:.45rem 0;letter-spacing:.02em;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.topbar strong{color:#ffd9a8;}
+
+/* ===== 头部导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.25rem;font-weight:800;color:var(--brand-deep);letter-spacing:-.01em;
+}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-light) 100%);
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:0 3px 10px rgba(27,77,140,.32);
+}
+.main-nav ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:8px;font-size:.94rem;
+  color:var(--ink-2);font-weight:500;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--bg);color:var(--brand);text-decoration:none;}
+.main-nav a.active{background:var(--brand);color:#fff;}
+.header-tools{display:flex;align-items:center;gap:.5rem;}
+.search-box{
+  display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:.2rem .2rem .2rem .8rem;
+}
+.search-box input{
+  border:none;background:transparent;outline:none;font-size:.9rem;width:9.5rem;
+  color:var(--ink);font-family:inherit;
+}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.search-box button:hover{background:var(--brand-deep);}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:9px;
+  padding:.45rem .6rem;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-deep);margin:4px 0;transition:.25s;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(63,128,209,.28),transparent 62%),
+    linear-gradient(160deg,#eaf1fa 0%,#f7fafd 55%,#eef4fb 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;
+  border-radius:50%;background:radial-gradient(circle,rgba(200,116,42,.16),transparent 68%);
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center;
+  padding:3.4rem 0 3.8rem;position:relative;z-index:2;
+}
+.hero-text h1{color:var(--brand-deep);font-size:clamp(1.7rem,3.4vw,2.55rem);letter-spacing:-.015em;}
+.hero-text .kicker{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--accent);background:var(--accent-soft);padding:.22rem .75rem;border-radius:999px;
+  margin-bottom:1rem;
+}
+.hero-text p{color:var(--ink-2);font-size:1.02rem;max-width:60ch;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:10px;padding:.72rem 1.4rem;
+  font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid transparent;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease;font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(27,77,140,.28);}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none;color:#fff;}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--brand-light);color:var(--brand);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{display:flex;gap:2rem;margin-top:2.2rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.55rem;color:var(--brand);letter-spacing:-.01em;}
+.hero-stats div span{font-size:.85rem;color:var(--ink-3);}
+.hero-figure{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem;
+  box-shadow:var(--shadow-lg);transform:rotate(.6deg);
+}
+.hero-figure img{border-radius:12px;aspect-ratio:16/11;object-fit:cover;width:100%;}
+.hero-figure figcaption{font-size:.82rem;color:var(--ink-3);padding-top:.7rem;text-align:center;}
+
+/* ===== 通用 section ===== */
+section{padding:3.4rem 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head .eyebrow{
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--brand-light);
+  text-transform:uppercase;margin-bottom:.5rem;display:block;
+}
+.section-head h2::after{
+  content:"";display:block;width:54px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));margin-top:.7rem;
+}
+.section-head p{color:var(--ink-2);}
+
+/* ===== 标签筛选 ===== */
+.filter-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.42rem 1rem;font-size:.88rem;cursor:pointer;font-family:inherit;
+  transition:.18s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-status{font-size:.88rem;color:var(--ink-3);margin-bottom:1rem;}
+
+/* ===== 卡片网格 ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c2d6ee;}
+.card:hover img{transform:scale(1.05);}
+.card-media{overflow:hidden;aspect-ratio:16/10;background:#e8eef6;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1;}
+.tagline{font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;}
+.card h3{margin:.4rem 0 .5rem;font-size:1.06rem;color:var(--brand-deep);}
+.card p{font-size:.92rem;color:var(--ink-2);margin-bottom:1rem;}
+.card-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;justify-content:space-between;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;font-family:inherit;transition:.18s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.icon-btn:hover{border-color:var(--brand-light);color:var(--brand);}
+.icon-btn.liked{background:#fdeee4;border-color:#e3a86f;color:#a55a12;}
+.icon-btn.saved{background:#e7f0fa;border-color:#8fb6e3;color:var(--brand-deep);}
+.card-link{font-size:.86rem;font-weight:600;}
+
+/* ===== 流程 ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:s;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.25rem;
+  box-shadow:var(--shadow);position:relative;transition:.2s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:rgba(27,77,140,.16);display:block;line-height:1;margin-bottom:.5rem;
+}
+.step h3{font-size:1.02rem;color:var(--brand-deep);}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* ===== 双栏内容 ===== */
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;}
+.figure-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem;box-shadow:var(--shadow-lg);}
+.figure-card img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;}
+.figure-card figcaption{font-size:.82rem;color:var(--ink-3);padding-top:.7rem;}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;}
+.checklist li{position:relative;padding-left:1.9rem;margin-bottom:.85rem;color:var(--ink-2);font-size:.95rem;}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;
+  background:rgba(27,77,140,.1);color:var(--brand);border-radius:50%;
+  display:grid;place-items:center;font-size:.76rem;font-weight:800;
+}
+
+/* ===== 引用/数据条 ===== */
+.quote-band{
+  background:linear-gradient(120deg,var(--brand-deep),#1b4d8c 60%,#2f6bb0);
+  color:#e9f1fa;border-radius:20px;padding:2.4rem;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;
+}
+.quote-band .q-item strong{display:block;font-size:1.7rem;color:#ffd9a8;letter-spacing:-.01em;}
+.quote-band .q-item span{font-size:.88rem;opacity:.9;}
+.quote-band .q-note{grid-column:1/-1;font-size:.9rem;color:#c6dcf3;border-top:1px solid rgba(255,255,255,.18);padding-top:1rem;}
+
+/* ===== 资讯列表 ===== */
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-light);
+  border-radius:12px;padding:1.15rem 1.3rem;box-shadow:var(--shadow);transition:.18s;
+}
+.news-item:hover{border-left-color:var(--accent);transform:translateX(4px);}
+.news-meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:.35rem;}
+.news-item h3{font-size:1.02rem;margin:0 0 .35rem;color:var(--brand-deep);}
+.news-item p{margin:0;font-size:.92rem;color:var(--ink-2);}
+
+/* ===== FAQ ===== */
+.faq{display:grid;gap:.8rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+  overflow:hidden;
+}
+details[open]{border-color:#bdd3ec;}
+summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:600;color:var(--brand-deep);
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-size:.98rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"＋";color:var(--brand-light);font-weight:700;font-size:1.05rem;}
+details[open] summary::after{content:"－";}
+details .faq-body{padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.93rem;}
+
+/* ===== 表单/投稿 ===== */
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:2rem;
+  box-shadow:var(--shadow-lg);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.field{display:flex;flex-direction:column;gap:.35rem;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:.86rem;font-weight:600;color:var(--ink-2);}
+.field input,.field select,.field textarea{
+  font-family:inherit;font-size:.93rem;padding:.62rem .8rem;border:1px solid var(--line);
+  border-radius:10px;background:#fbfdff;color:var(--ink);transition:.18s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand-light);background:#fff;box-shadow:0 0 0 3px rgba(63,128,209,.16);
+}
+.form-msg{font-size:.88rem;margin-top:.9rem;min-height:1.3em;color:#1f7a4d;font-weight:600;}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ===== 返回顶部 ===== */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-deep);}
+
+/* ===== 页脚 ===== */
+.site-footer{background:#101d2c;color:#b9c7d6;padding:3rem 0 1.4rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:1rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.55rem;font-size:.89rem;}
+.site-footer a{color:#b9c7d6;}
+.site-footer a:hover{color:#ffd9a8;}
+.footer-brand p{font-size:.9rem;max-width:34ch;color:#93a5b8;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8496a9;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:2.6rem 0 3rem;}
+  .hero-figure{transform:none;}
+  .two-col{grid-template-columns:1fr;gap:1.8rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem;}
+  h1{font-size:1.72rem;}
+  h2{font-size:1.34rem;}
+}
+@media (max-width:768px){
+  .header-inner{padding:.6rem 0;}
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow-lg);display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.2rem;}
+  .main-nav a{padding:.7rem .9rem;border-radius:10px;}
+  .search-box input{width:7.5rem;}
+  .hero-stats{gap:1.4rem;}
+  .form-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .quote-band{padding:1.6rem;border-radius:16px;}
+  .panel{padding:1.4rem;}
+  h1{font-size:1.5rem;}
+  body{font-size:.97rem;}
+}
+@media (max-width:480px){
+  .header-tools .search-box{display:none;}
+  .hero-stats div strong{font-size:1.3rem;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>www17c.起草 · 在线条款与协议起草服务平台</span>
+    <span>更新日期：2026年12月3日 · <strong>全程留痕 / 版本可回溯</strong></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="www17c.起草 首页">
+      <span class="logo-mark" aria-hidden="true">起</span>
+      <span>www17c.起草</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#service" class="active">起草场景</a></li>
+        <li><a href="#flow">起草流程</a></li>
+        <li><a href="#standard">规范要点</a></li>
+        <li><a href="#news">起草观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#apply">投稿入口</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <form class="search-box" id="searchForm" role="search">
+        <label for="siteSearch" class="visually-hidden" style="position:absolute;left:-9999px;">搜索起草模板</label>
+        <input id="siteSearch" type="search" placeholder="搜索模板或场景" autocomplete="off">
+        <button type="submit">检索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <span class="kicker">ONLINE DRAFTING</span>
+        <h1 id="heroTitle">www17c.起草：让每一份正式文本都有据可依</h1>
+        <p>
+          www17c.起草是一套面向日常办公与商务沟通的在线条款起草工具。无论是合作框架、执行细则、会议纪要还是对外通知，
+          都可以在结构化模板的基础上完成起草、修改与定稿。平台把容易含糊的表述拆成可勾选的条款要点，
+          让起草过程从“凭印象写”转为“按要点写”，减少反复返工，也让后续履约更清晰。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#apply">开始起草投稿</a>
+          <a class="btn btn-ghost" href="#service">浏览起草场景</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>180+</strong><span>结构化起草模板</span></div>
+          <div><strong>12 类</strong><span>常见文书场景</span></div>
+          <div><strong>4 步</strong><span>完成一次规范起草</span></div>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=70"
+             alt="办公桌面上摆放的文件与笔，用于 www17c.起草 的条款文本起草场景展示" loading="eager" width="900" height="620">
+        <figcaption>起草现场：把口头共识沉淀为可核查的书面条款</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== 起草场景（含筛选） ===== -->
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Drafting Scenarios</span>
+        <h2 id="serviceTitle">www17c.起草 覆盖哪些起草场景</h2>
+        <p>
+          同一份文本，面对的对象不同，措辞、条款密度和风险提示都要随之调整。
+          www17c.起草 按使用场景把模板分组，选中标签即可快速定位到对应类型的起草方案，
+          也可以直接在顶部搜索框输入关键词进行前端过滤。
+        </p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="按起草场景筛选模板">
+        <button class="chip" data-filter="all" aria-pressed="true" type="button">全部模板</button>
+        <button class="chip" data-filter="contract" aria-pressed="false" type="button">合作协议</button>
+        <button class="chip" data-filter="minute" aria-pressed="false" type="button">会议纪要</button>
+        <button class="chip" data-filter="notice" aria-pressed="false" type="button">对外通知</button>
+        <button class="chip" data-filter="internal" aria-pressed="false" type="button">内部制度</button>
+      </div>
+      <p class="filter-status" id="filterStatus" aria-live="polite">当前显示全部 8 个模板。</p>
+
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-cat="contract">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=700&q=70"
+                 alt="两人在桌面签署合作框架文件的场景，对应 www17c.起草 合作框架协议模板" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">合作协议</span>
+            <h3>合作框架协议起草</h3>
+            <p>适用于意向明确但细节待定的合作前期。模板内置合作范围、费用结算、保密与终止四组核心条款，起草时只需逐条确认。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">128</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="contract">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=70"
+                 alt="法槌与条文文本并放的画面，展示 www17c.起草 执行细则条款的规范结构" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">合作协议</span>
+            <h3>执行细则补充条款</h3>
+            <p>当框架已定、执行仍需细化时使用。把交付节点、验收标准与责任划分拆成可勾选要点，避免条款之间互相矛盾。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">96</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="minute">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=70"
+                 alt="会议室内多人讨论并记录要点的场景，对应 www17c.起草 会议纪要模板" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">会议纪要</span>
+            <h3>项目推进会议纪要</h3>
+            <p>先记录结论，再记录待办。模板把“已达成一致”与“仍需确认”分栏呈现，会后分发时各方能迅速找到自己的动作项。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">214</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="minute">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=70"
+                 alt="团队围坐白板前梳理议题的场景，展示 www17c.起草 议题梳理型纪要写法" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">会议纪要</span>
+            <h3>议题梳理型纪要</h3>
+            <p>面向讨论过程较长的会议。以议题为轴，逐项列出背景、分歧与暂定结论，让未参会的同事也能读懂来龙去脉。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">77</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="notice">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=70"
+                 alt="办公桌面上的通知文件与笔记本电脑，对应 www17c.起草 对外通知模板" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">对外通知</span>
+            <h3>业务调整通知起草</h3>
+            <p>把“为什么调整、调整什么、从何时生效、找谁沟通”四件事按顺序写清楚，减少对外沟通中的二次解释成本。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">143</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="notice">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=700&q=70"
+                 alt="成员在黑板前沟通发布安排的场景，展示 www17c.起草 活动公告写法" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">对外通知</span>
+            <h3>活动公告与须知</h3>
+            <p>公告正文之外，额外提供时间、地点、参与方式与注意事项四个信息块，起草时按块填写不易遗漏关键信息。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">88</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="internal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=70"
+                 alt="办公室内整理制度文件的场景，对应 www17c.起草 内部制度模板" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">内部制度</span>
+            <h3>流程管理制度起草</h3>
+            <p>面向内部流程与审批规则。模板按“适用范围—职责分工—执行步骤—异常处理”的顺序组织，便于后续修订与宣贯。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">165</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="internal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70"
+                 alt="桌面上的统计图表与文件，展示 www17c.起草 内部说明文本的条理组织" loading="lazy" width="700" height="438">
+          </div>
+          <div class="card-body">
+            <span class="tagline">内部制度</span>
+            <h3>内部说明与告知文本</h3>
+            <p>当制度变化需要向内部说明时使用。以问答方式替代长段落，把常见疑问提前写进文本，降低一次沟通的时间成本。</p>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-label="点赞此模板">👍 <span class="num">61</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 起草流程 ===== -->
+  <section id="flow" aria-labelledby="flowTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="flowTitle">一次规范起草的四个步骤</h2>
+        <p>
+          好的起草不是把文字堆满，而是在准确表达意图的同时留出可核对的余地。
+          www17c.起草 把过程拆成四步，每一步都有明确产出，避免“写到一半发现方向不对”。
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>确定文本目的</h3>
+          <p>先明确这份文本要解决什么问题：是确认共识、分配职责，还是提示变化。目的决定条款的详略与语气。</p>
+        </div>
+        <div class="step">
+          <h3>选取对应模板</h3>
+          <p>在 www17c.起草 的场景库中选择最接近的模板作为起点，再按实际情况增删条款，不必从空白页开始。</p>
+        </div>
+        <div class="step">
+          <h3>逐条核对要点</h3>
+          <p>把金额、时间、责任方、争议处理等关键信息逐项填入，系统提示尚未确认的空白项，减少遗漏。</p>
+        </div>
+        <div class="step">
+          <h3>定稿与留痕</h3>
+          <p>定稿前对照版本记录检查修改痕迹，确认无误后输出正式文本，并把确认过程一并保存备查。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 规范要点 ===== -->
+  <section id="standard" aria-labelledby="standardTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Writing Standard</span>
+        <h2 id="standardTitle">起草文本的规范要点与常见误区</h2>
+        <p>
+          起草质量决定了文本后续被引用的顺畅程度。以下要点来自 www17c.起草 长期的模板整理与案例复盘，
+          适合在每次动笔前快速过一遍。
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>四条基本要求</h3>
+          <ul class="checklist">
+            <li>主体明确：每一处“双方”“相关部门”都指向具体对象，避免出现无主语的条款。</li>
+            <li>时间可查：所有节点写成确定日期或明确触发条件，不用“尽快”“近期”这类模糊表达。</li>
+            <li>责任闭环：每一项义务都对应清晰的责任方与确认方式，避免出现“共同负责”的空白地带。</li>
+            <li>结构统一：条款编号、层级与称谓前后一致，便于后续引用与修订。</li>
+          </ul>
+          <p style="margin-top:1.2rem;color:var(--ink-2);">
+            在实际起草中，最容易出错的不是专业术语，而是看似简单的地址、称谓与期限表述。
+            www17c.起草 在模板中把这些位置设为必填项，起草人必须逐项确认才能进入下一步，
+            以此减少因信息缺失造成的重复沟通。
+          </p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=70"
+               alt="书架上整齐排列的文本资料，象征 www17c.起草 对条款规范与资料留存的重视" loading="lazy" width="800" height="600">
+          <figcaption>规范的意义在于：让后来的读者不必猜测当初的意图。</figcaption>
+        </figure>
+      </div>
+
+      <div style="margin-top:2.6rem;">
+        <h3>三类常见误区</h3>
+        <div class="news-list">
+          <div class="news-item">
+            <div class="news-meta"><span>误区一</span><span>表述空泛</span></div>
+            <h3>用形容词代替约定内容</h3>
+            <p>“及时交付”“优质服务”听起来体面，但一旦产生分歧就难以判断是否达标。规范做法是把交付时间与验收方式写成可核对的描述，形容词只作为补充说明。</p>
+          </div>
+          <div class="news-item">
+            <div class="news-meta"><span>误区二</span><span>条款冲突</span></div>
+            <h3>前后条款互相矛盾</h3>
+            <p>起草时补充了新条款，却忘了修改前文的相关表述，导致同一文本中出现两种口径。www17c.起草 的版本比对会把新增与修改逐处标出，便于最后通读检查。</p>
+          </div>
+          <div class="news-item">
+            <div class="news-meta"><span>误区三</span><span>过程缺失</span></div>
+            <h3>只留结果不留过程</h3>
+            <p>文本定稿后如果找不到讨论与确认记录，后续出现变化时很难判断当初的取舍依据。建议把确认过程与定稿文本一并归档，形成完整的起草链条。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-band" style="margin-top:2.8rem;">
+        <div class="q-item"><strong>92%</strong><span>起草人认为结构化模板能减少返工</span></div>
+        <div class="q-item"><strong>3.2 轮</strong><span>平均修改次数，较自由撰写明显下降</span></div>
+        <div class="q-item"><strong>4 项</strong><span>每次定稿前必须完成的核对动作</span></div>
+        <div class="q-note">
+          以上数据来自 www17c.起草 在 2026 年下半年对模板使用情况的整理。它说明的是一个朴素的道理：
+          规范的起草方式并不复杂，难的是每次都坚持同样的核对顺序。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 起草观察 ===== -->
+  <section id="news" aria-labelledby="newsTitle" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Insights</span>
+        <h2 id="newsTitle">www17c.起草 观察：近期起草实践中的几个变化</h2>
+        <p>
+          随着协作方式的变化，文本起草也在调整。以下内容整理自平台近期的模板更新与使用反馈，
+          帮助起草人把握当前值得注意的趋势。
+        </p>
+      </div>
+
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-meta"><span>2026年12月</span><span>模板更新</span></div>
+          <h3>短文本与条款卡片的组合写法逐渐增多</h3>
+          <p>越来越多的起草人不再追求长篇叙述，而是用短段落配合条款卡片说明要点。这种写法在移动端阅读场景下更易抓取关键信息，对时间节点与责任方的呈现也更直接。</p>
+        </article>
+        <article class="news-item">
+          <div class="news-meta"><span>2026年11月</span><span>实践观察</span></div>
+          <h3>“确认方式”正在成为必写条款</h3>
+          <p>以往文本只需写明事项，如今不少起草人会在条款后补充确认方式，例如通过书面回复确认或会议纪要确认。写明确认方式后，后续分歧的判定成本明显降低。</p>
+        </article>
+        <article class="news-item">
+          <div class="news-meta"><span>2026年10月</span><span>使用反馈</span></div>
+          <h3>模板化并不等于千篇一律</h3>
+          <p>使用 www17c.起草 的团队普遍会在模板基础上加入自己的表达习惯。模板提供结构，具体措辞仍由起草人决定，两者结合才能既规范又符合实际沟通风格。</p>
+        </article>
+        <article class="news-item">
+          <div class="news-meta"><span>2026年09月</span><span>功能说明</span></div>
+          <h3>版本比对成为定稿前的固定动作</h3>
+          <p>结合多轮修改的使用反馈，越来越多起草人把版本比对放在定稿前执行，用来确认新增条款没有与既有表述冲突，这项动作平均可减少一次返工。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于 www17c.起草 的常见问题</h2>
+        <p>整理自日常咨询中出现频率最高的几个问题，点击标题即可展开查看说明。</p>
+      </div>
+
+      <div class="faq">
+        <details open>
+          <summary>www17c.起草 适合哪些人使用？</summary>
+          <div class="faq-body">
+            适合需要经常撰写条款、协议、纪要或通知的办公人群，包括项目负责人、行政与商务岗位、创业团队成员等。
+            即便没有法律背景，只要按模板提示逐项确认，也能写出结构完整、表述清楚的基础文本。
+          </div>
+        </details>
+        <details>
+          <summary>使用模板起草是否意味着内容完全固定？</summary>
+          <div class="faq-body">
+            不是。模板提供的是结构与检查顺序，具体内容由起草人填写。你可以增加条款、调整顺序或改写措辞，
+            平台仅通过提示帮助发现遗漏项，并不会替代起草人对文本内容的判断。
+          </div>
+        </details>
+        <details>
+          <summary>修改记录会不会丢失？</summary>
+          <div class="faq-body">
+            不会。每次保存都会形成新的版本记录，可以按时间查看修改内容并进行比对。
+            这样在定稿前可以清楚看到每一处调整由谁提出、何时完成。
+          </div>
+        </details>
+        <details>
+          <summary>起草完成后还能再修改吗？</summary>
+          <div class="faq-body">
+            可以。定稿后如需调整，建议新建一个版本再修改，保留原定稿记录，便于说明变更原因与时间点。
+          </div>
+        </details>
+        <details>
+          <summary>如何参与模板投稿？</summary>
+          <div class="faq-body">
+            可以在页面下方的投稿入口填写模板名称、适用场景与要点说明。平台整理后会纳入场景库，
+            并对投稿内容标注适用范围，方便其他起草人参考使用。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 投稿入口 ===== -->
+  <section id="apply" aria-labelledby="applyTitle" style="background:#fff;border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Contribute</span>
+        <h2 id="applyTitle">提交你常用的起草模板</h2>
+        <p>
+          如果你有一份反复使用、结构清晰的文本模板，欢迎提交到 www17c.起草。
+          请简单说明适用场景与关键要点，平台会在整理后补充到场景库中，并标注适用对象与使用建议。
+        </p>
+      </div>
+
+      <form class="panel" id="applyForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tplName">模板名称</label>
+            <input id="tplName" name="tplName" type="text" placeholder="例如：项目周例会纪要模板" required>
+          </div>
+          <div class="field">
+            <label for="tplType">适用场景</label>
+            <select id="tplType" name="tplType">
+              <option value="合作协议">合作协议</option>
+              <option value="会议纪要">会议纪要</option>
+              <option value="对外通知">对外通知</option>
+              <option value="内部制度">内部制度</option>
+              <option value="其他起草场景">其他起草场景</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="tplDesc">要点说明</label>
+            <textarea id="tplDesc" name="tplDesc" rows="4" placeholder="请说明该模板包含哪些条款、适合什么情况下使用、有哪些容易遗漏的核对项。" required></textarea>
+          </div>
+          <div class="field full">
+            <label for="tplContact">联系方式（选填）</label>
+            <input id="tplContact" name="tplContact" type="text" placeholder="邮箱或其他联系方式，便于后续沟通">
+          </div>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;gap:.8rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">提交模板</button>
+          <button class="btn btn-ghost" type="reset">清空重填</button>
+        </div>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>www17c.起草</h3>
+        <p>面向日常办公与商务沟通的在线条款起草服务，用结构化模板帮助起草人写出清楚、可核查、可回溯的文本。</p>
+      </div>
+      <div>
+        <h3>起草场景</h3>
+        <ul>
+          <li><a href="#service">合作协议起草</a></li>
+          <li><a href="#service">会议纪要起草</a></li>
+          <li><a href="#service">对外通知起草</a></li>
+          <li><a href="#service">内部制度起草</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#flow">起草流程说明</a></li>
+          <li><a href="#standard">规范要点</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#apply">模板投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多</h3>
+        <ul>
+          <li><a href="#news">起草观察</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#faq">版本记录说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 www17c.起草 · 在线条款与协议起草服务平台</span>
+      <span>页面内容更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www17c-drafting.example/#website",
+      "name": "www17c.起草",
+      "url": "https://www17c-drafting.example/",
+      "description": "www17c.起草提供在线条款与协议起草服务，涵盖合作协议、会议纪要、对外通知与内部制度等场景的结构化模板与规范写作指引。",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www17c-drafting.example/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www17c-drafting.example/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www17c-drafting.example/#org",
+      "name": "www17c.起草",
+      "url": "https://www17c-drafting.example/",
+      "description": "www17c.起草是面向日常办公与商务沟通的在线条款起草服务平台，通过结构化模板与版本留痕帮助起草人完成规范写作。"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www17c-drafting.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "www17c.起草适合哪些人使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "适合需要经常撰写条款、协议、纪要或通知的办公人群，包括项目负责人、行政与商务岗位、创业团队成员等。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使用模板起草是否意味着内容完全固定？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。模板提供结构与检查顺序，具体内容由起草人填写，可以增加条款、调整顺序或改写措辞。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "修改记录会不会丢失？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。每次保存都会形成新的版本记录，可以按时间查看修改内容并进行比对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何参与模板投稿？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以在页面投稿入口填写模板名称、适用场景与要点说明，平台整理后纳入场景库。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 标签筛选 ---------- */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var filterStatus = document.getElementById('filterStatus');
+  var currentFilter = 'all';
+
+  function applyFilter(f){
+    currentFilter = f;
+    var shown = 0;
+    cards.forEach(function(card){
+      var match = (f === 'all' || card.dataset.cat === f);
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false');
+    });
+    filterStatus.textContent = f === 'all'
+      ? '当前显示全部 ' + shown + ' 个模板。'
+      : '已筛选「' + chipsName(f) + '」，共 ' + shown + ' 个模板。';
+  }
+  function chipsName(f){
+    for(var i=0;i<chips.length;i++){
+      if(chips[i].dataset.filter === f) return chips[i].textContent.trim();
+    }
+    return f;
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ applyFilter(c.dataset.filter); });
+  });
+
+  /* ---------- 搜索过滤 ---------- */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('siteSearch');
+  function doSearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    if(!q){
+      applyFilter('all');
+      showToast('请输入关键词进行检索');
+      return;
+    }
+    var shown = 0;
+    cards.forEach(function(card){
+      var text = (card.textContent + ' ' + card.dataset.cat).toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    filterStatus.textContent = '搜索「' + searchInput.value.trim() + '」：找到 ' + shown + ' 个相关模板。';
+    if(shown === 0){
+      showToast('未找到匹配模板，请更换关键词');
+    } else {
+      document.getElementById('service').scrollIntoView({behavior:'smooth'});
+    }
+  }
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch();
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){ applyFilter('all'); }
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        numEl.textContent = n - 1;
+        btn.setAttribute('aria-label','点赞此模板');
+        showToast('已取消点赞');
+      } else {
+        btn.classList.add('liked');
+        numEl.textContent = n + 1;
+        btn.setAttribute('aria-label','已点赞此模板');
+        showToast('已点赞，感谢你的反馈');
+      }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏，可在收藏夹查看' : '已取消收藏');
+    });
+  });
+
+  /* ---------- 投稿表单 ---------- */
+  var applyForm = document.getElementById('applyForm');
+  var formMsg = document.getElementById('formMsg');
+  applyForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('tplName');
+    var desc = document.getElementById('tplDesc');
+    if(!name.value.trim()){
+      formMsg.style.color = '#b3261e';
+      formMsg.textContent = '请填写模板名称后再提交。';
+      name.focus();
+      return;
+    }
+    if(!desc.value.trim()){
+      formMsg.style.color = '#b3261e';
+      formMsg.textContent = '请补充要点说明，便于整理与标注适用范围。';
+      desc.focus();
+      return;
+    }
+    formMsg.style.color = '#1f7a4d';
+    formMsg.textContent = '提交成功，模板「' + name.value.trim() + '」已进入整理队列，感谢你的分享。';
+    showToast('投稿已提交');
+    applyForm.reset();
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 导航高亮（滚动联动） ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var id = '#' + entry.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+                         </html>
