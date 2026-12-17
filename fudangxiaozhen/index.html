@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮荡小镇公交车_浮荡小镇公交线路查询_小镇观光巴士</title>
+<meta name="description" content="浮荡小镇公交车官方平台，提供小镇公交线路查询、班次时刻、观光巴士预订、乘车票价与镇域交通攻略，助你轻松穿行浮荡小镇每一条街巷。">
+<meta name="keywords" content="浮荡小镇公交车,浮荡小镇公交线路,小镇观光巴士,浮荡小镇交通">
+<meta name="theme-color" content="#1f4e79">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e79;
+  --brand-2:#2e7fb8;
+  --brand-soft:#e6f1f9;
+  --accent:#e08a2c;
+  --accent-soft:#fdf1e1;
+  --ink:#16303f;
+  --muted:#5a7284;
+  --line:#d7e3ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(24,58,84,.09);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,16.5px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:.6rem;top:.6rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;gap:1rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--brand);letter-spacing:.02em}
+.logo .mark{
+  width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:1rem;flex:none;box-shadow:0 4px 12px rgba(31,78,121,.28)
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand);border-radius:10px;padding:.45rem .75rem;font-size:1rem;cursor:pointer
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .78rem;border-radius:9px;color:var(--ink);font-size:.95rem;font-weight:600
+}
+.main-nav a:hover{background:var(--brand-soft);text-decoration:none;color:var(--brand)}
+.main-nav a.is-active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#123a5c 0%,#1f4e79 45%,#2e7fb8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(700px 300px at 82% 18%,rgba(224,138,44,.35),transparent 70%),
+    radial-gradient(600px 380px at 12% 88%,rgba(255,255,255,.16),transparent 70%);
+  pointer-events:none
+}
+.hero-inner{
+  position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;
+  align-items:center;padding:clamp(2.4rem,5vw,4.2rem) 0
+}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#ffd79a}
+.hero p.lead{font-size:clamp(.98rem,1.3vw,1.08rem);color:#e6f1f9;margin:0 0 1.6rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.35rem;border-radius:999px;
+  font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;transition:.22s ease;font-family:inherit
+}
+.btn-primary{background:var(--accent);color:#241505}
+.btn-primary:hover{background:#f0a24a;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.3rem;border-top:1px solid rgba(255,255,255,.24)}
+.hero-stats b{display:block;font-size:1.5rem;color:#ffd79a;line-height:1.2}
+.hero-stats span{font-size:.84rem;color:#cfe4f4}
+.hero-art{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 46px rgba(6,26,44,.42);aspect-ratio:4/3}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.hero-art .badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.93);color:var(--brand);
+  padding:.5rem .9rem;border-radius:12px;font-size:.82rem;font-weight:700
+}
+
+/* section base */
+section{scroll-margin-top:84px}
+.section{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;color:var(--brand-2);
+  background:var(--brand-soft);padding:.25rem .72rem;border-radius:999px;margin-bottom:.7rem
+}
+h2{font-size:clamp(1.35rem,2.5vw,1.95rem);line-height:1.35;margin:0 0 .7rem;color:var(--brand)}
+h3{font-size:1.1rem;margin:0 0 .5rem;color:var(--ink)}
+.section-head p{margin:0;color:var(--muted)}
+
+/* route cards */
+.routes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.route-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;
+  box-shadow:var(--shadow);transition:.24s ease;position:relative;overflow:hidden
+}
+.route-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--brand-2)}
+.route-card:hover{transform:translateY(-5px);border-color:var(--brand-2);box-shadow:0 14px 34px rgba(24,58,84,.15)}
+.route-num{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--brand);color:#fff;
+  font-weight:800;font-size:.86rem;padding:.22rem .7rem;border-radius:8px;margin-bottom:.7rem
+}
+.route-card ul{list-style:none;margin:.6rem 0 .8rem;padding:0;display:grid;gap:.35rem}
+.route-card li{font-size:.9rem;color:var(--muted);padding-left:1.1rem;position:relative}
+.route-card li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.route-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.tag{font-size:.76rem;background:var(--accent-soft);color:#8a4c07;padding:.16rem .6rem;border-radius:999px;font-weight:700}
+.route-meta{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:.7rem}
+
+/* ticker */
+.ticker{background:var(--brand);color:#e9f3fb;padding:.85rem 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:2.6rem;animation:slide 32s linear infinite;font-size:.9rem}
+.ticker span b{color:#ffd79a}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* two column */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split-media{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/11}
+.split-media img{width:100%;height:100%;object-fit:cover}
+.split-text h2{margin-top:0}
+.checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.65rem}
+.checklist li{position:relative;padding-left:1.8rem;color:var(--muted)}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.25rem;height:1.25rem;border-radius:50%;
+  background:var(--brand-soft);color:var(--brand);font-size:.78rem;display:grid;place-items:center;font-weight:900
+}
+
+/* schedule table */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+caption{text-align:left;padding:1rem 1.2rem .2rem;color:var(--muted);font-size:.85rem}
+th,td{padding:.85rem 1.2rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.86rem;letter-spacing:.04em}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#f7fbfe}
+td .pill{font-size:.76rem;padding:.14rem .55rem;border-radius:999px;font-weight:700;background:var(--accent-soft);color:#8a4c07}
+td .pill.ok{background:#e2f4ea;color:#1f6b43}
+
+/* filter / search */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-box{position:relative;flex:1 1 260px}
+.search-box input{
+  width:100%;padding:.7rem 1rem .7rem 2.4rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.94rem;font-family:inherit;color:var(--ink)
+}
+.search-box::before{content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.86rem;opacity:.65}
+.filter-btns{display:flex;flex-wrap:wrap;gap:.45rem}
+.filter-btns button{
+  font-family:inherit;font-size:.86rem;font-weight:700;padding:.45rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;transition:.2s
+}
+.filter-btns button:hover{border-color:var(--brand-2);color:var(--brand)}
+.filter-btns button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-tip.show{display:block}
+.stop-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.stop-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem 1.15rem;
+  transition:.22s ease
+}
+.stop-card:hover{transform:translateY(-4px);border-color:var(--brand-2);box-shadow:0 12px 28px rgba(24,58,84,.13)}
+.stop-card h3{font-size:1rem;display:flex;align-items:center;gap:.5rem}
+.stop-card h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.stop-card p{margin:.35rem 0 0;font-size:.9rem;color:var(--muted)}
+.stop-card .lines{margin-top:.6rem;font-size:.82rem;color:var(--brand-2);font-weight:700}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.news-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:.24s ease
+}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(24,58,84,.15);border-color:var(--brand-2)}
+.news-card .thumb{aspect-ratio:16/9;overflow:hidden}
+.news-card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.news-card:hover .thumb img{transform:scale(1.06)}
+.news-body{padding:1.05rem 1.15rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.news-body .date{font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.05em}
+.news-body h3{font-size:1rem;line-height:1.5;margin:0}
+.news-body p{margin:0;font-size:.9rem;color:var(--muted)}
+.news-actions{display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.8rem;border-top:1px dashed var(--line)}
+.act{
+  font-family:inherit;font-size:.82rem;font-weight:700;border:1px solid var(--line);background:#fff;
+  color:var(--muted);border-radius:999px;padding:.32rem .8rem;cursor:pointer;transition:.2s
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.liked{background:var(--accent-soft);border-color:var(--accent);color:#8a4c07}
+.act.faved{background:var(--brand-soft);border-color:var(--brand-2);color:var(--brand)}
+
+/* faq */
+.faq-list{display:grid;gap:.75rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-item button{
+  width:100%;text-align:left;font-family:inherit;font-size:.98rem;font-weight:700;color:var(--ink);
+  background:none;border:0;padding:1rem 1.2rem;display:flex;justify-content:space-between;gap:1rem;cursor:pointer
+}
+.faq-item button:hover{color:var(--brand)}
+.faq-item .plus{color:var(--brand-2);font-weight:900;transition:transform .25s ease;flex:none}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-panel{display:none;padding:0 1.2rem 1.1rem;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-panel{display:block}
+
+/* banner cta */
+.cta-band{
+  background:linear-gradient(120deg,#1b466b,#2e7fb8);border-radius:22px;color:#fff;
+  padding:clamp(1.8rem,4vw,2.8rem);display:grid;grid-template-columns:1.4fr auto;gap:1.4rem;align-items:center;
+  box-shadow:0 18px 40px rgba(24,58,84,.22)
+}
+.cta-band h2{color:#fff;margin:0 0 .5rem}
+.cta-band p{margin:0;color:#d6e8f6}
+.cta-band .btn-primary{white-space:nowrap}
+
+/* footer */
+.site-footer{background:#0f2a3f;color:#b8d0e2;padding:3rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:.96rem;margin:0 0 .8rem;letter-spacing:.04em}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#b8d0e2;font-size:.9rem}
+.site-footer a:hover{color:#ffd79a}
+.site-footer p{font-size:.88rem;color:#9db8cc}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#87a4b8;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);background:#123a5c;color:#fff;
+  padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:.3s ease;z-index:99
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(24,58,84,.3);
+  opacity:0;pointer-events:none;transition:.3s;z-index:98
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 30px rgba(24,58,84,.12);display:none;padding:.6rem .9rem 1rem
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.15rem}
+  .main-nav a{padding:.62rem .8rem}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .split-media{order:-1}
+  .hero-stats{gap:1.1rem}
+  .footer-grid{grid-template-columns:1fr}
+  .section{padding:2.2rem 0}
+  .news-body{padding:.95rem 1rem 1.05rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <div class="logo"><span class="mark" aria-hidden="true">公</span>浮荡小镇公交车</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#routes">热门线路</a></li>
+        <li><a href="#stops">站点查询</a></li>
+        <li><a href="#schedule">时刻票价</a></li>
+        <li><a href="#news">小镇资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#book">预订乘车</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <h1 id="heroTitle">浮荡小镇公交车，串联<em>街巷、河埠与山麓</em>的日常与风景</h1>
+        <p class="lead">从清晨第一班环镇线到黄昏的江堤观光巴士，浮荡小镇公交车以 14 条常规线路与 3 条观光专线，覆盖全镇 68 个站点。票价统一、班次稳定、站点清晰，最短 6 分钟一班，让居民通勤与游客漫游都省心。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#routes">查看线路总览</a>
+          <a class="btn btn-ghost" href="#schedule">查询时刻与票价</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>68</b><span>覆盖站点</span></div>
+          <div><b>17</b><span>运营线路</span></div>
+          <div><b>5:40</b><span>首班发车</span></div>
+          <div><b>22:30</b><span>末班收车</span></div>
+        </div>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=70" alt="浮荡小镇公交车沿河堤驶过的清晨街景，车身映着水面的光影" width="1000" height="750" loading="eager">
+        <figcaption class="badge">环镇 1 线 · 沿河段实景</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>🚌 <b>环镇 1 线</b> 6 分钟一班，早高峰加密至 4 分钟</span>
+      <span>🌊 <b>江堤观光专线</b> 新增黄昏 18:40 班次</span>
+      <span>🎫 全镇公交 <b>2 元一票制</b>，扫码 / 刷码 / 现金均可</span>
+      <span>🛒 河埠菜场站周末加开班车</span>
+      <span>🚌 <b>环镇 1 线</b> 6 分钟一班，早高峰加密至 4 分钟</span>
+      <span>🌊 <b>江堤观光专线</b> 新增黄昏 18:40 班次</span>
+      <span>🎫 全镇公交 <b>2 元一票制</b>，扫码 / 刷码 / 现金均可</span>
+      <span>🛒 河埠菜场站周末加开班车</span>
+    </div>
+  </div>
+
+  <section class="section" id="routes" aria-labelledby="routesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">线路总览</span>
+        <h2 id="routesTitle">浮荡小镇公交线路：三条主线定骨架，四条支线补末梢</h2>
+        <p>浮荡小镇公交车围绕“河埠、老街、山麓”三个节点组织运力。环镇线承担主干客流，支线深入社区与工业区块，观光专线则在周末与假期运行，方便游客把小镇的主要景点走完一整圈。</p>
+      </div>
+
+      <div class="routes-grid">
+        <article class="route-card">
+          <span class="route-num">环镇 1 线</span>
+          <h3>浮荡汽车站 ↔ 老街口 ↔ 江堤码头</h3>
+          <ul>
+            <li>途经：汽车站、镇上广场、老街口、石桥头、江堤码头、河口公园</li>
+            <li>全程 11.6 公里，单程约 38 分钟</li>
+            <li>早高峰 4 分钟一班，平峰 6—8 分钟一班</li>
+          </ul>
+          <div class="route-tags"><span class="tag">主干线</span><span class="tag">通勤首选</span><span class="tag">全天运营</span></div>
+          <div class="route-meta"><span>首班 5:40</span><span>末班 22:30</span></div>
+        </article>
+
+        <article class="route-card">
+          <span class="route-num">环镇 2 线</span>
+          <h3>山麓新村 ↔ 镇卫生院 ↔ 浮荡中学</h3>
+          <ul>
+            <li>途经：山麓新村、竹林里、镇卫生院、浮荡中学、文具街</li>
+            <li>全程 9.2 公里，单程约 31 分钟</li>
+            <li>学生上学时段加开 3 班次专车</li>
+          </ul>
+          <div class="route-tags"><span class="tag">上学专线</span><span class="tag">医院直达</span></div>
+          <div class="route-meta"><span>首班 6:05</span><span>末班 21:40</span></div>
+        </article>
+
+        <article class="route-card">
+          <span class="route-num">环镇 3 线</span>
+          <h3>工业区块 ↔ 河埠菜场 ↔ 客运中心</h3>
+          <ul>
+            <li>途经：工业区块、双塘村、河埠菜场、货运街、客运中心</li>
+            <li>全程 13.4 公里，单程约 44 分钟</li>
+            <li>早晚班兼顾职工与菜场商户客流</li>
+          </ul>
+          <div class="route-tags"><span class="tag">职工通勤</span><span class="tag">菜场班</span></div>
+          <div class="route-meta"><span>首班 5:50</span><span>末班 22:05</span></div>
+        </article>
+
+        <article class="route-card">
+          <span class="route-num">支线 4 线</span>
+          <h3>石桥头 ↔ 老布坊 ↔ 双塘村</h3>
+          <ul>
+            <li>小巴车型，窄巷可通行</li>
+            <li>全程 6.8 公里，单程约 24 分钟</li>
+            <li>高峰 10 分钟一班，平峰 20 分钟一班</li>
+          </ul>
+          <div class="route-tags"><span class="tag">社区支线</span><span class="tag">窄巷小巴</span></div>
+          <div class="route-meta"><span>首班 6:20</span><span>末班 21:10</span></div>
+        </article>
+
+        <article class="route-card">
+          <span class="route-num">观光专线 A</span>
+          <h3>江堤码头 ↔ 浮荡湿地 ↔ 观景台</h3>
+          <ul>
+            <li>双层观光巴士，二层开放式观景台</li>
+            <li>全程 15.2 公里，含 20 分钟停靠拍照</li>
+            <li>周末及节假日每 30 分钟一班</li>
+          </ul>
+          <div class="route-tags"><span class="tag">观光巴士</span><span class="tag">周末运行</span></div>
+          <div class="route-meta"><span>首班 8:30</span><span>末班 18:40</span></div>
+        </article>
+
+        <article class="route-card">
+          <span class="route-num">观光专线 B</span>
+          <h3>老街口 ↔ 竹编坊 ↔ 山麓茶坡</h3>
+          <ul>
+            <li>串联手作工坊与茶坡，沿途设 5 个停靠点</li>
+            <li>车程约 50 分钟，可中途下车游览</li>
+            <li>支持线上预订座位，凭二维码乘车</li>
+          </ul>
+          <div class="route-tags"><span class="tag">手作之旅</span><span class="tag">可预订</span></div>
+          <div class="route-meta"><span>首班 9:00</span><span>末班 17:30</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stops" aria-labelledby="stopsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">站点查询</span>
+        <h2 id="stopsTitle">按关键词查找你身边的浮荡小镇公交车站</h2>
+        <p>输入站点名称、附近地标或想去的街道，快速定位最近的乘车站台与可换乘线路。以下站点信息每日更新，数据与调度中心保持一致。</p>
+      </div>
+
+      <div class="tools">
+        <div class="search-box">
+          <label class="skip" for="stopSearch">搜索站点</label>
+          <input id="stopSearch" type="search" placeholder="输入站点名称，如 老街口、江堤、中学…" autocomplete="off">
+        </div>
+        <div class="filter-btns" role="group" aria-label="按区域筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="河埠" aria-pressed="false">河埠片区</button>
+          <button type="button" data-filter="老街" aria-pressed="false">老街片区</button>
+          <button type="button" data-filter="山麓" aria-pressed="false">山麓片区</button>
+          <button type="button" data-filter="工业" aria-pressed="false">工业区块</button>
+        </div>
+      </div>
+
+      <p class="empty-tip" id="emptyTip">暂时没有匹配的站点，试试“江堤”“中学”或“菜场”等关键词。</p>
+
+      <div class="stop-list" id="stopList">
+        <article class="stop-card" data-cat="河埠" data-name="江堤码头 河埠 码头 观景">
+          <h3><span class="dot" aria-hidden="true"></span>江堤码头站</h3>
+          <p>紧邻江堤步道与轮渡售票处，步行 3 分钟可到观景平台，是观光专线 A 的起点站。</p>
+          <div class="lines">换乘：环镇 1 线 / 观光专线 A</div>
+        </article>
+        <article class="stop-card" data-cat="河埠" data-name="河埠菜场 菜场 集市 菜市">
+          <h3><span class="dot" aria-hidden="true"></span>河埠菜场站</h3>
+          <p>位于菜场东门，早市时段停靠时间延长，周末设有临时加开班车。</p>
+          <div class="lines">换乘：环镇 3 线 / 支线 4 线</div>
+        </article>
+        <article class="stop-card" data-cat="老街" data-name="老街口 老城 古街 商业">
+          <h3><span class="dot" aria-hidden="true"></span>老街口站</h3>
+          <p>老街主入口对面设有候车亭，可直达手作街区与茶楼，晚间客流较大。</p>
+          <div class="lines">换乘：环镇 1 线 / 观光专线 B</div>
+        </article>
+        <article class="stop-card" data-cat="老街" data-name="石桥头 石桥 河桥 老桥">
+          <h3><span class="dot" aria-hidden="true"></span>石桥头站</h3>
+          <p>石拱桥北侧，路面较窄，仅支线小巴停靠，适合前往窄巷居民区。</p>
+          <div class="lines">换乘：支线 4 线</div>
+        </article>
+        <article class="stop-card" data-cat="山麓" data-name="山麓新村 新村 小区 茶坡">
+          <h3><span class="dot" aria-hidden="true"></span>山麓新村站</h3>
+          <p>新村中心广场旁，早晚班车覆盖上班与上学人群，可换乘上茶坡的观光车。</p>
+          <div class="lines">换乘：环镇 2 线 / 观光专线 B</div>
+        </article>
+        <article class="stop-card" data-cat="山麓" data-name="浮荡中学 中学 学校 学生">
+          <h3><span class="dot" aria-hidden="true"></span>浮荡中学站</h3>
+          <p>校门西侧 80 米处，上学与放学时段有学生专车，站台配有电子到站屏。</p>
+          <div class="lines">换乘：环镇 2 线</div>
+        </article>
+        <article class="stop-card" data-cat="工业" data-name="工业区块 工厂 园区 通勤">
+          <h3><span class="dot" aria-hidden="true"></span>工业区块站</h3>
+          <p>园区主门旁，为职工通勤主力站，早班 5:50 发车，晚间有延时班次。</p>
+          <div class="lines">换乘：环镇 3 线</div>
+        </article>
+        <article class="stop-card" data-cat="老街" data-name="镇上广场 广场 中心 商场">
+          <h3><span class="dot" aria-hidden="true"></span>镇上广场站</h3>
+          <p>全镇线路交汇密度最高的站点，周边有商场、书店与市民服务中心。</p>
+          <div class="lines">换乘：环镇 1 线 / 环镇 2 线 / 环镇 3 线</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">时刻与票价</span>
+        <h2 id="scheduleTitle">班次时刻表与统一票价说明</h2>
+        <p>浮荡小镇公交车实行全镇一票制，常规线路单程 2 元，观光专线单程 5 元。以下为工作日典型时段发车间隔，节假日会按客流调整，出行前可通过站台电子屏确认最新信息。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>浮荡小镇公交线路班次参考（工作日 / 周末对照）</caption>
+          <thead>
+            <tr>
+              <th scope="col">线路</th>
+              <th scope="col">工作日发车间隔</th>
+              <th scope="col">周末发车间隔</th>
+              <th scope="col">单程票价</th>
+              <th scope="col">运营状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>环镇 1 线</td>
+              <td>早高峰 4 分钟 / 平峰 7 分钟</td>
+              <td>8 分钟</td>
+              <td>2 元</td>
+              <td><span class="pill ok">正常运营</span></td>
+            </tr>
+            <tr>
+              <td>环镇 2 线</td>
+              <td>10 分钟</td>
+              <td>15 分钟</td>
+              <td>2 元</td>
+              <td><span class="pill ok">正常运营</span></td>
+            </tr>
+            <tr>
+              <td>环镇 3 线</td>
+              <td>12 分钟</td>
+              <td>20 分钟</td>
+              <td>2 元</td>
+              <td><span class="pill ok">正常运营</span></td>
+            </tr>
+            <tr>
+              <td>支线 4 线</td>
+              <td>高峰 10 分钟 / 平峰 20 分钟</td>
+              <td>25 分钟</td>
+              <td>2 元</td>
+              <td><span class="pill ok">正常运营</span></td>
+            </tr>
+            <tr>
+              <td>观光专线 A</td>
+              <td>—</td>
+              <td>30 分钟</td>
+              <td>5 元</td>
+              <td><span class="pill">周末及节假日</span></td>
+            </tr>
+            <tr>
+              <td>观光专线 B</td>
+              <td>—</td>
+              <td>40 分钟</td>
+              <td>5 元</td>
+              <td><span class="pill">支持线上预订</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">小镇资讯</span>
+        <h2 id="newsTitle">关于浮荡小镇公交车的近期动态</h2>
+        <p>线路调整、站台升级、乘车优惠与观光专线活动，都会在这里第一时间公布。点击卡片右下角的按钮，可以标记你关心的内容。</p>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=800&q=70" alt="浮荡小镇公交车在改造后的候车亭旁停靠，亭内设有电子到站屏" width="800" height="450" loading="lazy">
+          </div>
+          <div class="news-body">
+            <span class="date">2026-11-28</span>
+            <h3>石桥头站候车亭完成升级，新增电子到站显示屏</h3>
+            <p>升级后的候车亭加装了遮雨顶棚与实时到站屏，支线 4 线及夜间接驳车的到站信息同步显示，窄巷候车的居民不用再长时间探头张望。</p>
+            <div class="news-actions">
+              <button class="act like" type="button" data-like="12">👍 有用 <span class="count">12</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act share" type="button">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=70" alt="双层观光巴士行驶在浮荡小镇江堤道路上，游客在二层欣赏风景" width="800" height="450" loading="lazy">
+          </div>
+          <div class="news-body">
+            <span class="date">2026-11-19</span>
+            <h3>江堤观光专线增开黄昏班次，18:40 发车看落日</h3>
+            <p>应游客需求，观光专线 A 周末增开 18:40 班次，线路在观景台停留时间延长至 25 分钟，方便拍摄江面落日与晚归的船。</p>
+            <div class="news-actions">
+              <button class="act like" type="button" data-like="18">👍 有用 <span class="count">18</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act share" type="button">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=70" alt="河埠菜场站早市时段，居民在公交站台有序排队候车" width="800" height="450" loading="lazy">
+          </div>
+          <div class="news-body">
+            <span class="date">2026-11-06</span>
+            <h3>河埠菜场早市加开班车，周末加密至 8 分钟一班</h3>
+            <p>针对周末早市客流集中的情况，环镇 3 线在 6:30 至 9:00 之间加密发车，并临时开放菜场东门站台的第二停靠位。</p>
+            <div class="news-actions">
+              <button class="act like" type="button" data-like="9">👍 有用 <span class="count">9</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act share" type="button">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=800&q=70" alt="浮荡小镇公交车车厢内的扫码乘车设备与投币箱" width="800" height="450" loading="lazy">
+          </div>
+          <div class="news-body">
+            <span class="date">2026-10-22</span>
+            <h3>全镇公交扫码乘车全面上线，支持多种支付方式</h3>
+            <p>所有运营车辆完成扫码设备安装，乘客可使用手机应用、交通码或实体卡付款，投币箱继续保留，方便老年乘客。</p>
+            <div class="news-actions">
+              <button class="act like" type="button" data-like="15">👍 有用 <span class="count">15</span></button>
+              <button class="act fav" type="button">☆ 收藏</button>
+              <button class="act share" type="button">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="serviceTitle">
+    <div class="wrap split">
+      <figure class="split-media" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=900&q=70" alt="浮荡小镇公交车司机在清晨出车前检查车辆，车头朝向站台" width="900" height="620" loading="lazy">
+      </figure>
+      <div class="split-text">
+        <h2 id="serviceTitle">乘车服务与出行建议</h2>
+        <p>浮荡小镇的街道尺度不大，但巷弄多、坡度起伏明显，步行与骑行在部分区域并不轻松。把公交车当作主要交通方式，再用步行串起相邻站点，往往是最高效的组合。</p>
+        <p>车辆准点运营，站台均设有线路牌与首末班时间。若遇到高峰拥挤，建议错开 7:40 至 8:20 的时段；前往山麓片区的乘客，可在镇上广场站换乘环镇 2 线，比在石桥头等支线小巴更省时。</p>
+        <ul class="checklist">
+          <li>候车时站在站牌线内，窄巷站点注意避让过往车辆</li>
+          <li>观光专线二层仅限站立观景，行驶途中请勿将手臂探出栏杆</li>
+          <li>学生与老年乘客可凭有效证件办理月票，降低日常出行成本</li>
+          <li>携带大件行李或拍摄器材乘车，建议选择平峰时段</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于浮荡小镇公交车的常见疑问</h2>
+        <p>把乘客最常问的几个问题整理在这里，点击即可展开查看。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">浮荡小镇公交车票价是多少？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">常规线路单程统一 2 元，观光专线单程 5 元，全镇一票制，不分段计费。乘车可用手机扫码、交通码、实体卡或现金。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">夜间还有公交车吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">环镇 1 线末班 22:30，环镇 2 线末班 21:40，环镇 3 线末班 22:05。周末观光专线不设夜间班次，请提前规划返程。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">观光专线需要提前预订吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">观光专线 A 支持现场上车，周末高峰建议提前一小时到站台排队；观光专线 B 因座位有限，推荐通过线上渠道预订，凭二维码乘车。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">从汽车站到江堤码头怎么坐车最快？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">直接乘坐环镇 1 线，途经镇上广场、老街口、石桥头等 6 站，单程约 38 分钟，全程无需换乘。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">可以携带自行车或宠物上车吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">折叠自行车可装入收纳状态后携带，需放置于车尾指定位置；宠物须装入封闭式宠物箱，导盲犬不受此限。</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" aria-expanded="false">线路临时调整会提前通知吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-panel">调度中心会提前发布调整公告，站台电子屏同步显示，本站“小镇资讯”栏目也会及时更新。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="bookTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="bookTitle">预订观光巴士座位，出发前再确认一次班次</h2>
+          <p>填写你的出发日期与想乘坐的专线，我们的调度台会回电确认座位与上车点。也可直接复制本页链接分享给同行的朋友。</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.7rem">
+          <a class="btn btn-primary" href="#schedule">查看时刻表</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>浮荡小镇公交车</h4>
+        <p>浮荡小镇公交运营调度平台，提供线路查询、站点导航、班次时刻与观光巴士预订服务，服务全镇居民与往来游客。</p>
+      </div>
+      <div>
+        <h4>线路导航</h4>
+        <ul>
+          <li><a href="#routes">环镇 1 线</a></li>
+          <li><a href="#routes">环镇 2 线</a></li>
+          <li><a href="#routes">环镇 3 线</a></li>
+          <li><a href="#routes">观光专线</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>乘车服务</h4>
+        <ul>
+          <li><a href="#stops">站点查询</a></li>
+          <li><a href="#schedule">时刻与票价</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">小镇资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="#book">预订与咨询</a></li>
+          <li><a href="#faq">失物招领指引</a></li>
+          <li><a href="#routes">线路合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 浮荡小镇公交车 · 调度中心数据每日更新</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 当前导航高亮 */
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.classList.toggle('is-active',a.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){io.observe(s);});
+  }
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 站点搜索 + 标签筛选 */
+  var searchInput=document.getElementById('stopSearch');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#stopList .stop-card'));
+  var emptyTip=document.getElementById('emptyTip');
+  var filterBtns=Array.prototype.slice.call(document.querySelectorAll('.filter-btns button'));
+  var currentFilter='all';
+
+  function applyFilters(){
+    var q=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(c){
+      var catOk=(currentFilter==='all'||c.dataset.cat===currentFilter);
+      var textOk=(q===''||c.dataset.name.toLowerCase().indexOf(q)>-1||c.textContent.toLowerCase().indexOf(q)>-1);
+      var show=catOk&&textOk;
+      c.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show',visible===0);
+  }
+  searchInput.addEventListener('input',applyFilters);
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      currentFilter=btn.dataset.filter;
+      filterBtns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      applyFilters();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.count');
+      var n=parseInt(countEl.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent=n-1;
+        showToast('已取消标记');
+      }else{
+        btn.classList.add('liked');
+        countEl.textContent=n+1;
+        showToast('感谢反馈，已标记为有用');
+      }
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('faved')){
+        btn.classList.remove('faved');
+        btn.textContent='☆ 收藏';
+        showToast('已移出收藏');
+      }else{
+        btn.classList.add('faved');
+        btn.textContent='★ 已收藏';
+        showToast('已加入你的收藏');
+      }
+    });
+  });
+
+  /* 分享提示 */
+  document.querySelectorAll('.share').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showToast('分享链接已生成，可发送给同行朋友');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    function done(){showToast('链接已复制到剪贴板');}
+    function fail(){showToast('复制失败，请手动复制地址栏链接');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(fail);
+    }else{
+      try{
+        var ta=document.createElement('textarea');
+        ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }catch(e){fail();}
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-item button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var item=btn.parentElement;
+      var open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"浮荡小镇公交车",
+  "url":"https://www.fudang-town-bus.example/",
+  "description":"浮荡小镇公交车官方平台，提供小镇公交线路查询、班次时刻、观光巴士预订、乘车票价与镇域交通攻略。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"浮荡小镇公交运营调度中心",
+    "areaServed":"浮荡小镇"
+  },
+  "about":{
+    "@type":"Service",
+    "name":"浮荡小镇公交车运营服务",
+    "serviceType":"城市公交与观光巴士",
+    "areaServed":"浮荡小镇",
+    "provider":{
+      "@type":"Organization",
+      "name":"浮荡小镇公交运营调度中心"
+    }
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.fudang-town-bus.example/#stops?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+</body>
+  </html>
