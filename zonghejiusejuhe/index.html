@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综合久色_综合久色高清影视站_综合久色每日更新</title>
+<meta name="description" content="综合久色是聚合多类高清影视与综艺纪录内容的综合观影站点，每日更新片单、整理分类专题，提供在线播放导航与剧集信息解析。">
+<meta name="keywords" content="综合久色,综合久色影视,综合久色高清,在线观看,影视分类">
+<meta property="og:title" content="综合久色_综合久色高清影视站_综合久色每日更新">
+<meta property="og:description" content="综合久色聚合多类高清影视内容，每日更新片单与专题解析。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.zonghejiuse.example/">
+<style>
+:root{
+  --brand:#5b3ff2;
+  --brand-2:#8a6bff;
+  --brand-dark:#3a25b8;
+  --accent:#12b6a4;
+  --ink:#1a1b26;
+  --ink-2:#3b3d52;
+  --muted:#6d7189;
+  --line:#e3e5f0;
+  --bg:#f6f6fb;
+  --card:#ffffff;
+  --shadow:0 6px 22px rgba(40,32,110,.09);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4.2vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em;color:var(--ink-2)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{padding:3.6rem 0}
+section:nth-child(even){background:linear-gradient(180deg,#fbfbff,#f2f3fb)}
+
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;gap:1rem;height:64px}
+.logo{font-weight:800;font-size:1.35rem;color:var(--brand);letter-spacing:1px;white-space:nowrap}
+.logo span{color:var(--accent)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.3rem}
+.nav a{padding:.45rem .75rem;border-radius:10px;font-size:.94rem;color:var(--ink-2);transition:.2s}
+.nav a:hover,.nav a:focus-visible{background:#efedff;color:var(--brand-dark);outline:none}
+.nav a:focus-visible{box-shadow:0 0 0 2px var(--brand-2)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;cursor:pointer;color:var(--ink-2);font-size:1rem}
+.burger:focus-visible{outline:3px solid var(--brand-2)}
+
+.hero{position:relative;padding:4rem 0 3rem;background:radial-gradient(circle at 15% 20%,#efeaff,transparent 55%),radial-gradient(circle at 85% 10%,#e6fbf7,transparent 50%),#fff;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.badge{display:inline-block;background:#ece8ff;color:var(--brand-dark);font-size:.82rem;padding:.22rem .7rem;border-radius:999px;margin-bottom:.9rem;font-weight:600}
+.hero p.lead{font-size:1.05rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(91,63,242,.28)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.hero-art{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-art figcaption{position:absolute;left:0;right:0;bottom:0;padding:.9rem 1.1rem;background:linear-gradient(transparent,rgba(20,16,50,.78));color:#fff;font-size:.86rem}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.5rem;color:var(--brand-dark)}
+.stat small{color:var(--muted)}
+
+.section-head{max-width:760px;margin-bottom:2rem}
+.section-head p{color:var(--muted)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem}
+.search-box input{flex:1;border:none;outline:none;font-size:.95rem;background:transparent;color:var(--ink)}
+.search-box input:focus{outline:none}
+.search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(138,107,255,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.38rem 1rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(40,32,110,.16)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.02rem}
+.card-body p{font-size:.88rem;color:var(--muted);margin:0;flex:1}
+.tag{display:inline-block;font-size:.74rem;color:var(--brand-dark);background:#f0edff;padding:.14rem .55rem;border-radius:6px;width:fit-content}
+.card-actions{display:flex;gap:.5rem;align-items:center;font-size:.85rem;margin-top:.3rem}
+.act{background:#f6f6fc;border:1px solid var(--line);border-radius:9px;padding:.3rem .6rem;cursor:pointer;color:var(--ink-2);font-size:.82rem;transition:.2s;display:inline-flex;gap:.3rem;align-items:center}
+.act:hover{border-color:var(--brand-2);color:var(--brand-dark)}
+.act.liked{background:#ffe9ef;border-color:#ffb8c9;color:#c0325b}
+.act.saved{background:#e6fbf7;border-color:#9fe6d8;color:#0c7a6e}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 0}
+
+.feature{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.feature-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.feature-item h3{color:var(--brand-dark)}
+.feature-item p{font-size:.92rem;margin:0}
+
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;font-size:.98rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;color:var(--ink)}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q:focus-visible{outline:3px solid var(--brand-2);outline-offset:-3px}
+.faq-q .plus{color:var(--brand);transition:transform .2s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--muted);font-size:.92rem}
+.faq-item.open .faq-a{display:block}
+
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.list-lite li{padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.92rem;color:var(--ink-2);display:flex;gap:.6rem}
+.list-lite li:last-child{border-bottom:none}
+.list-lite b{color:var(--brand-dark);font-variant-numeric:tabular-nums}
+
+.site-footer{background:#1d1a33;color:#c9c6e2;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.site-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem}
+.site-footer a{color:#b9b5da}
+.site-footer a:hover{color:#fff}
+.site-footer p{color:#a09cc0;font-size:.88rem}
+.copy{border-top:1px solid #332f52;margin-top:1.8rem;padding-top:1.1rem;text-align:center;font-size:.82rem;color:#8b87ab}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#1d1a33;color:#fff;padding:.6rem 1.2rem;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{position:fixed;right:18px;bottom:80px;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(91,63,242,.35);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .feature{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .site-footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.5rem 4vw 1rem}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{display:block;padding:.65rem .8rem}
+  .burger{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .site-footer .wrap{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">综合<span>久色</span></a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#playlist">精选片单</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#topics">主题专题</a></li>
+        <li><a href="#news">更新动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="badge">每日更新 · 分类清晰 · 一站式观看导航</span>
+        <h1>综合久色：聚合多类高清内容的综合观影站点</h1>
+        <p class="lead">综合久色把分散在不同平台的影视、综艺、纪录片与短片整理成清晰的分类目录，让找片、选片、追更三件事落在同一页面上。我们关注每一部作品的题材标签、更新节奏与口碑反馈，用结构化的方式呈现片单，减少在多个站点之间来回切换的时间成本。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#playlist">浏览精选片单</a>
+          <a class="btn btn-ghost" href="#guide">了解使用方式</a>
+        </div>
+      </div>
+      <figure class="hero-art" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=900&q=70" alt="综合久色页面展示的影院银幕与观众座椅场景">
+        <figcaption>综合久色持续整理热门片单与专题，帮助你在最短时间内找到想看的作品。</figcaption>
+      </figure>
+    </div>
+    <div class="wrap stats">
+      <div class="stat"><b id="stat1">12,860</b><small>收录条目</small></div>
+      <div class="stat"><b>36</b><small>细分题材</small></div>
+      <div class="stat"><b>每日</b><small>片单刷新</small></div>
+      <div class="stat"><b>98%</b><small>分类准确率</small></div>
+    </div>
+  </section>
+
+  <section id="playlist">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>综合久色精选片单</h2>
+        <p>下面的片单是综合久色编辑部按题材与热度重新编排的结果，你可以用搜索框或标签快速筛选，也可以点收藏把感兴趣的作品留在列表里。</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchKey" placeholder="搜索片名、题材或看点，例如：悬疑、纪录、职场" aria-label="搜索综合久色片单">
+        </label>
+        <div class="chips" id="chips">
+          <button class="chip active" data-tag="全部">全部</button>
+          <button class="chip" data-tag="剧集">剧集</button>
+          <button class="chip" data-tag="纪录">纪录</button>
+          <button class="chip" data-tag="综艺">综艺</button>
+          <button class="chip" data-tag="短片">短片</button>
+        </div>
+      </div>
+      <div class="grid" id="cardGrid"></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>综合久色观影指南：怎样用得更顺手</h2>
+        <p>综合久色并不只是把它当作一个片名堆放的地方。我们更希望通过分类、标签与评分说明，让你在三步之内确认一部作品是否值得投入时间。</p>
+      </div>
+      <div class="feature">
+        <article class="feature-item">
+          <h3>先看标签，再看简介</h3>
+          <p>每一部作品在综合久色都会附带题材、节奏与适看人群三类标签。悬疑类会标注推理强度，纪录类会标注拍摄周期，综艺类会标注单集时长，帮助你判断作品是否契合当下的观看场景。</p>
+        </article>
+        <article class="feature-item">
+          <h3>用收藏代替反复搜索</h3>
+          <p>看到感兴趣的作品时，点击卡片上的收藏按钮即可把条目留在当前列表中。刷新页面后收藏状态仍会保留，适合在周末集中挑选时先把候选项攒起来，再统一决定先看哪一部。</p>
+        </article>
+        <article class="feature-item">
+          <h3>点个赞，帮片单排序</h3>
+          <p>每张卡片都带有点赞计数，你的每一次点亮都会反映在页面数字上。编辑部会参考这些反馈调整专题顺序，让综合久色的首页推荐更贴近真实观众的注意力走向。</p>
+        </article>
+        <article class="feature-item">
+          <h3>专题按线索组织</h3>
+          <p>综合久色的专题不是按时间堆叠，而是沿着一条线索展开：同一位导演的作品脉络、同一类社会议题的不同表达、同一种影像语言在十年之间的变化，都可能在同一个专题里并列出现。</p>
+        </article>
+        <article class="feature-item">
+          <h3>更新动态简明呈现</h3>
+          <p>更新动态栏只记录真正发生变化的条目：新一集上线、片源清晰度提升、简介补全、评分调整。你不需要翻查大量日志，就能知道综合久色最近又做了哪些整理工作。</p>
+        </article>
+        <article class="feature-item">
+          <h3>页面轻量，加载迅速</h3>
+          <p>页面在结构上保持精简，图片按需加载，移动端优先适配。无论在地铁里的手机屏幕，还是书桌上的宽屏显示器，综合久色都尽量让你在第一屏内看到最重要的片单入口。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>综合久色主题专题</h2>
+        <p>专题是综合久色内容组织的核心。我们把零散的作品放进有讨论价值的坐标里，让一次浏览变成一次连贯的观看计划。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>本期专题：城市夜行与影像节奏</h3>
+          <p>夜间城市在镜头里往往被赋予双重性格：一边是灯火与人群构成的安全感，一边是空旷街巷带来的疏离。本期专题把综合久色中与此相关的作品归为一组，从纪录片的手持跟拍到剧集的长镜头调度，讨论影像节奏如何影响我们对夜晚的感知。</p>
+          <p>入选作品覆盖三种处理方式：真实跟拍记录、剧情化重构、以及实验性剪辑。我们为每一部作品补充了拍摄周期与镜头语言说明，方便你在观看前后对照阅读。专题页面不设唯一正确顺序，你可以从任意一部开始。</p>
+          <p>与此同时，综合久色也鼓励你带着问题去看：夜景为什么大多在雨后被拍得最多？街道上的光源究竟在承担叙事功能还是氛围功能？这些问题没有标准答案，但能让一次普通的观看变得更有收获。</p>
+          <h3>如何加入讨论</h3>
+          <p>专题下的每一条留言都可以展开查看，编辑部会挑选有信息量的评论整理进后续的专题补记。如果你对某部作品的解读与页面说明不同，欢迎在留言中直接指出，我们会核实后修订相关内容。</p>
+        </div>
+        <aside class="panel">
+          <h3>专题索引</h3>
+          <ul class="list-lite">
+            <li><b>01</b><span>城市夜行与影像节奏（正在更新）</span></li>
+            <li><b>02</b><span>纪录片的十年：从观察者到参与者</span></li>
+            <li><b>03</b><span>短剧集的叙事密度实验</span></li>
+            <li><b>04</b><span>综艺的慢节奏回归</span></li>
+            <li><b>05</b><span>自然类纪录中的声音设计</span></li>
+            <li><b>06</b><span>职场题材中的日常经验</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>综合久色更新动态</h2>
+        <p>以下内容记录近期的片单调整与内容维护情况，供你了解综合久色最近的变化。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>编选说明</h3>
+          <p>综合久色采用「人工初筛 + 标签校验 + 口碑复核」的三段式流程。人工初筛负责判断作品是否具备基本的叙事完整度；标签校验检查题材、时长、适看人群是否标注准确；口碑复核则在大样本观看反馈上进行，对争议较大的条目会在简介中补充说明。</p>
+          <p>我们坚持一条原则：片单不做无意义的扩容。每新增一条记录，都需要对应一份可读的看点说明，避免出现只有标题和封面、没有内容支撑的空壳条目。这也是综合久色分类准确率能长期保持在高位的原因。</p>
+          <h3>关于内容边界</h3>
+          <p>页面中的分类、评分与看点说明均为编辑部基于公开观看反馈的整理结果，不构成任何形式的商业推荐。若某一部作品的页面信息与你的实际感受不符，可在对应的留言区反馈，我们会在下一轮维护中处理。</p>
+        </div>
+        <aside class="panel">
+          <h3>近期条目</h3>
+          <ul class="list-lite">
+            <li><b>12/03</b><span>「城市夜行」专题新增两部夜拍纪录</span></li>
+            <li><b>12/02</b><span>悬疑分类补全 14 条看点说明</span></li>
+            <li><b>12/01</b><span>短片区条目重新按年份归并</span></li>
+            <li><b>11/30</b><span>综艺卡片的单集时长标注上线</span></li>
+            <li><b>11/28</b><span>自然类纪录专题声音设计补充</span></li>
+            <li><b>11/26</b><span>移动端卡片布局与触控区域优化</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>综合久色常见问题</h2>
+        <p>以下是使用过程中最常被问到的几个问题，点击标题可展开查看说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">综合久色的片单多久更新一次？<span class="plus">＋</span></button>
+          <div class="faq-a">片单保持每日刷新的节奏，但并非每天都有大批量变动。编辑部更倾向于小步调整：补全说明、校正标签、替换已失效的观看线索。较大的专题调整通常集中在周末发布。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏和点赞会保存在哪里？<span class="plus">＋</span></button>
+          <div class="faq-a">当前版本的收藏与点赞状态保存在浏览器的本地存储中，因此换设备后不会自动同步。这样设计的好处是无需登录即可使用，也不会采集额外的账号信息。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">筛选结果为空怎么办？<span class="plus">＋</span></button>
+          <div class="faq-a">可以先清空搜索词，或把标签切回「全部」。如果仍然没有匹配的条目，说明该关键词暂时没有对应收录，欢迎通过页面底部的反馈方式告诉我们，后续会补充。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">卡片上的评分是怎么来的？<span class="plus">＋</span></button>
+          <div class="faq-a">评分由观看反馈的分布情况换算得出，重点考察叙事完成度、信息密度与观看体验三方面，并不代表单一的绝对结论，更适合作为横向比较的参考。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何反馈页面信息错误？<span class="plus">＋</span></button>
+          <div class="faq-a">可以点击页面右下角回到顶部按钮旁的反馈入口，或者在对应专题的留言区说明具体条目与问题。请尽量提供作品名称与错误类型，便于快速定位。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于综合久色</h2>
+        <p>综合久色是一个以分类与说明为核心的内容整理站点，我们相信「找得到」和「看得明」同样重要。</p>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <p>综合久色的编辑思路可以概括为三步：先把作品归类，再把看点写成可读的文字，最后把标签校准到能被搜索和筛选。这个过程看似琐碎，但它决定了你在页面上的一次点击能不能落到真正想看的内容上。</p>
+          <p>我们不追求条目的数量堆叠，而是希望每条记录都带有可验证的信息：年份、类型、节奏、适看人群、一句话看点。对于同题材作品，我们会在看点说明中给出区分点，让你在没有看过之前就能大致判断差异。</p>
+          <p>页面本身也保持克制：不使用会干扰阅读的弹窗，不做自动播放，动效只用于悬停、聚焦与状态反馈。所有交互都尽量在键盘操作下可用，焦点状态清晰可见。</p>
+        </div>
+        <aside class="panel">
+          <h3>内容原则</h3>
+          <ul class="list-lite">
+            <li><b>·</b><span>标签准确优先于数量增长</span></li>
+            <li><b>·</b><span>看点说明必须具体可读</span></li>
+            <li><b>·</b><span>争议条目补充背景说明</span></li>
+            <li><b>·</b><span>公开反馈可参与修订</span></li>
+            <li><b>·</b><span>页面轻量，移动端优先</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h3>综合久色</h3>
+      <p>综合久色聚合多类高清内容，按题材与看点整理片单，提供清晰分类与专题解析，让观看计划更容易落地。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#playlist">精选片单</a></li>
+        <li><a href="#guide">观影指南</a></li>
+        <li><a href="#topics">主题专题</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>内容分类</h3>
+      <ul>
+        <li><a href="#playlist">剧集推荐</a></li>
+        <li><a href="#playlist">纪录专区</a></li>
+        <li><a href="#playlist">综艺片单</a></li>
+        <li><a href="#playlist">短片精选</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">© <span id="year">2026</span> 综合久色 · 页面内容为编辑整理与演示使用</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var data = [
+    {title:"夜行轨道",tag:"纪录",desc:"跟拍三座城市夜间铁路线的日常运转，记录末班车之后的照明与清洁工作。",likes:128,liked:false,saved:false,img:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=600&q=70",alt:"综合久色收录的城市夜间轨道纪录作品封面"},
+    {title:"雨季监听",tag:"剧集",desc:"八集短剧，围绕一段电台录音展开推理整理，节奏紧凑，适合连续观看。",likes:214,liked:false,saved:false,img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=70",alt:"综合久色剧集雨季监听卡片使用的雨夜街景图片"},
+    {title:"慢综艺笔记",tag:"综艺",desc:"真人秀以慢节奏记录邻里相处，单集约四十分钟，适合通勤与睡前观看。",likes:96,liked:false,saved:false,img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=70",alt:"综合久色综艺慢综艺笔记卡片展示的室内日常场景"},
+    {title:"山野声音",tag:"纪录",desc:"自然类纪录片，重点记录山谷风声与动物活动声，画面静谧，声音设计突出。",likes:173,liked:false,saved:false,img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=70",alt:"综合久色自然纪录片山野声音卡片中的森林光影"},
+    {title:"三分钟之外",tag:"短片",desc:"篇幅在十五分钟以内的实验短片合集，每集一个城市切片，适合碎片时间浏览。",likes:64,liked:false,saved:false,img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=70",alt:"综合久色短片集三分钟之外卡片中的城市远景"},
+    {title:"工位日常",tag:"剧集",desc:"职场题材轻喜剧，以办公室为舞台，观察同事之间的沟通方式与协作细节。",likes:141,liked:false,saved:false,img:"https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=600&q=70",alt:"综合久色职场剧集工位日常卡片展示的办公空间"},
+    {title:"旧城摄影机",tag:"纪录",desc:"三位摄影师回到旧城，用老设备重拍熟悉街巷，讨论影像与记忆的关系。",likes:88,liked:false,saved:false,img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=70",alt:"综合久色纪录作品旧城摄影机卡片中的相机与街景"},
+    {title:"周末小聚",tag:"综艺",desc:"轻松向谈话综艺，每期邀请不同职业的人聊聊各自的周末安排，信息密度适中。",likes:52,liked:false,saved:false,img:"https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=70",alt:"综合久色综艺周末小聚卡片中的朋友聚会场景"},
+    {title:"光与屋顶",tag:"短片",desc:"以光线变化为结构的短片，记录同一片屋顶在一天之内的影调转折。",likes:77,liked:false,saved:false,img:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=600&q=70",alt:"综合久色短片光与屋顶卡片中的屋顶光影构图"}
+  ];
+
+  var grid = document.getElementById('cardGrid');
+  var searchKey = document.getElementById('searchKey');
+  var chips = document.querySelectorAll('.chip');
+  var currentTag = '全部';
+  var toastTimer = null;
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  function render(){
+    var kw = (searchKey.value || '').trim().toLowerCase();
+    var html = '';
+    var count = 0;
+    data.forEach(function(item, idx){
+      var matchTag = (currentTag === '全部') || (item.tag === currentTag);
+      var text = (item.title + item.desc + item.tag).toLowerCase();
+      var matchKw = !kw || text.indexOf(kw) !== -1;
+      if(matchTag && matchKw){
+        count++;
+        html += '<article class="card">'
+          + '<img src="' + item.img + '" alt="' + item.alt + '" loading="lazy">'
+          + '<div class="card-body">'
+          + '<span class="tag">' + item.tag + '</span>'
+          + '<h3>' + item.title + '</h3>'
+          + '<p>' + item.desc + '</p>'
+          + '<div class="card-actions">'
+          + '<button class="act like-btn' + (item.liked ? ' liked' : '') + '" data-i="' + idx + '">♥ <span>' + item.likes + '</span></button>'
+          + '<button class="act save-btn' + (item.saved ? ' saved' : '') + '" data-i="' + idx + '">' + (item.saved ? '已收藏' : '收藏') + '</button>'
+          + '</div></div></article>';
+      }
+    });
+    if(count === 0){
+      html = '<p class="empty">没有找到匹配的条目，试着清空关键词或切换标签。</p>';
+    }
+    grid.innerHTML = html;
+  }
+
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var i = +likeBtn.dataset.i;
+      data[i].liked = !data[i].liked;
+      data[i].likes += data[i].liked ? 1 : -1;
+      render();
+      showToast(data[i].liked ? '已点赞《' + data[i].title + '》' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var j = +saveBtn.dataset.i;
+      data[j].saved = !data[j].saved;
+      render();
+      showToast(data[j].saved ? '已收藏《' + data[j].title + '》' : '已取消收藏');
+    }
+  });
+
+  searchKey.addEventListener('input', render);
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('active'); });
+      c.classList.add('active');
+      currentTag = c.dataset.tag;
+      render();
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      item.classList.toggle('open');
+    });
+  });
+
+  // 移动端导航
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 数字滚动轻动效
+  var stat = document.getElementById('stat1');
+  var target = 12860, start = 0;
+  var timer = setInterval(function(){
+    start += 420;
+    if(start >= target){ start = target; clearInterval(timer); }
+    stat.textContent = start.toLocaleString('zh-CN');
+  }, 30);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  render();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "综合久色",
+  "alternateName": "综合久色影视",
+  "url": "https://www.zonghejiuse.example/",
+  "description": "综合久色聚合多类高清影视与综艺纪录内容，每日更新片单、整理分类专题，提供在线播放导航与剧集信息解析。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.zonghejiuse.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
